@@ -47,11 +47,3 @@ def generate(prompt, num_predict):
         "output_tokens": response.eval_count,
     }, indent=2))
     return response.message.content
-
-
-if __name__ == "__main__":
-    from src.data import load_report
-
-    document, reference = load_report()
-    print(f"document: {count_tokens(document)} tokens, reference: {count_tokens(reference)} tokens, num_ctx: {config.NUM_CTX}")
-    print(generate("Name the capital of France in one word.", num_predict=10))
