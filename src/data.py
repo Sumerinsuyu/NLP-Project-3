@@ -14,9 +14,3 @@ def load_report():
     )
     reference = "\n\n".join(p.strip() for p in report["summary_sections"]["paragraphs"] if p.strip())
     return document, reference
-
-
-if __name__ == "__main__":
-    document, reference = load_report()
-    print(f"document: {len(document.split())} words")
-    print(f"reference: {len(reference.split())} words")
