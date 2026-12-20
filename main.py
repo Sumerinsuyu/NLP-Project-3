@@ -4,6 +4,7 @@ from src import config
 from src.chunking import chunk_document
 from src.data import load_report
 from src.llm import count_tokens, generate
+from src.naive import naive_summary
 from src.pipeline import map_chunks, map_reduce
 
 
@@ -49,12 +50,23 @@ def run_reduce():
     print("saved: outputs/map_summaries.json, outputs/mapreduce_summary.txt")
 
 
+def run_naive():
+    document, _ = load_report()
+    beginning, summary = naive_summary(document)
+    print(f"\nNAIVE SUMMARY ({count_tokens(summary)} tokens, {len(summary.split())} words):\n{summary}")
+    print("\nSTATS:")
+    print(f"kept: {count_tokens(beginning)} of {count_tokens(document)} tokens ({count_tokens(beginning) / count_tokens(document):.0%})")
+    print(f"cut after: ...{beginning[-100:]!r}")
+    print("saved: outputs/naive_summary.txt")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--llm", action="store_true", help="token counts, settings and a test call")
     parser.add_argument("--chunk", action="store_true", help="print every chunk and its token count")
     parser.add_argument("--map", action="store_true", help="summarize every chunk and print the summaries")
     parser.add_argument("--reduce", action="store_true", help="run the full map-reduce and print the final summary")
+    parser.add_argument("--naive", action="store_true", help="summarize only the truncated beginning of the document")
     args = parser.parse_args()
 
     if not any(vars(args).values()):
@@ -67,3 +79,5 @@ if __name__ == "__main__":
         run_map()
     if args.reduce:
         run_reduce()
+    if args.naive:
+        run_naive()
