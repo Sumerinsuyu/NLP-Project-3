@@ -36,6 +36,8 @@ def generate(prompt, num_predict):
     response = ollama.chat(model=config.MODEL, messages=[{"role": "user", "content": prompt}], options=options)
     if response.prompt_eval_count != prompt_tokens:
         raise RuntimeError(f"Ollama read {response.prompt_eval_count} prompt tokens, expected {prompt_tokens}")
+    if response.done_reason == "length":
+        raise RuntimeError(f"output was cut off at num_predict={num_predict} tokens")
 
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     cache_file.write_text(json.dumps({
