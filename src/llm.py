@@ -10,11 +10,11 @@ from src import config
 CACHE_DIR = Path(__file__).resolve().parent.parent / "outputs" / "cache"
 CHAT_TEMPLATE_TOKENS = 29  # measured: Ollama's chat template + Qwen's default system prompt
 
-_tokenizer = Tokenizer.from_pretrained(config.TOKENIZER).compile()
+tokenizer = Tokenizer.from_pretrained(config.TOKENIZER).compile()
 
 
 def count_tokens(text):
-    return len(_tokenizer.encode(text).ids)
+    return len(tokenizer.encode(text).ids)
 
 
 def generate(prompt, num_predict):
@@ -36,6 +36,8 @@ def generate(prompt, num_predict):
     response = ollama.chat(model=config.MODEL, messages=[{"role": "user", "content": prompt}], options=options)
     if response.prompt_eval_count != prompt_tokens:
         raise RuntimeError(f"Ollama read {response.prompt_eval_count} prompt tokens, expected {prompt_tokens}")
+    if response.done_reason == "length":
+        raise RuntimeError(f"output was cut off at num_predict={num_predict} tokens")
 
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     cache_file.write_text(json.dumps({

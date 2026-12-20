@@ -1,0 +1,4 @@
+Below are summaries of consecutive parts of a long report, in order. Combine them into a single coherent summary of the whole report of about 500 words. Cover every part and keep the key findings, agencies and organizations, numbers, dates and recommendations. Write plain prose without headings or bullet points.
+
+Summaries:
+{text}

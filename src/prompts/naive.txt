@@ -1,0 +1,4 @@
+Summarize the following report in a single coherent summary of about 500 words. Keep the key findings, agencies and organizations, numbers, dates and recommendations. Write plain prose without headings or bullet points.
+
+Report:
+{text}
