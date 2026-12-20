@@ -15,9 +15,9 @@ def truncate_tokens(text, max_tokens):
 
 
 def naive_summary(document):
-    budget = config.NUM_CTX - CHAT_TEMPLATE_TOKENS - count_tokens(NAIVE_PROMPT.format(text="")) - config.REDUCE_NUM_PREDICT
+    budget = config.NUM_CTX - CHAT_TEMPLATE_TOKENS - count_tokens(NAIVE_PROMPT.format(text="")) - config.OUTPUT_RESERVE
     beginning = truncate_tokens(document, budget)
-    summary = generate(NAIVE_PROMPT.format(text=beginning), config.REDUCE_NUM_PREDICT).strip()
+    summary = generate(NAIVE_PROMPT.format(text=beginning)).strip()
 
     OUTPUT_DIR.mkdir(exist_ok=True)
     (OUTPUT_DIR / "naive_summary.txt").write_text(summary + "\n")

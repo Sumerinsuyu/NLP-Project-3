@@ -17,10 +17,11 @@ def count_tokens(text):
     return len(tokenizer.encode(text).ids)
 
 
-def generate(prompt, num_predict):
+def generate(prompt):
     prompt_tokens = count_tokens(prompt) + CHAT_TEMPLATE_TOKENS
-    if prompt_tokens + num_predict > config.NUM_CTX:
-        raise ValueError(f"{prompt_tokens} prompt + {num_predict} output tokens > num_ctx {config.NUM_CTX}")
+    num_predict = config.NUM_CTX - prompt_tokens
+    if num_predict <= 0:
+        raise ValueError(f"{prompt_tokens} prompt tokens leave no room for output in num_ctx {config.NUM_CTX}")
 
     options = {
         "num_ctx": config.NUM_CTX,
@@ -37,7 +38,7 @@ def generate(prompt, num_predict):
     if response.prompt_eval_count != prompt_tokens:
         raise RuntimeError(f"Ollama read {response.prompt_eval_count} prompt tokens, expected {prompt_tokens}")
     if response.done_reason == "length":
-        raise RuntimeError(f"output was cut off at num_predict={num_predict} tokens")
+        raise RuntimeError(f"output filled the whole context window ({num_predict} tokens) and was cut off")
 
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     cache_file.write_text(json.dumps({

@@ -1,4 +1,4 @@
-Summarize the following part of a long report. Keep the key facts: findings, agencies and organizations, numbers, dates and recommendations. Write plain prose without headings or bullet points.
+Summarize the following part of a long report in about 150 words. Keep the key facts: findings, agencies and organizations, numbers, dates and recommendations. Write plain prose without headings or bullet points.
 
 Text:
 {text}

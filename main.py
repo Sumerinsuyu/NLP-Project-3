@@ -14,7 +14,7 @@ def check_llm():
     print(f"model: {config.MODEL}, num_ctx: {config.NUM_CTX}, temperature: {config.TEMPERATURE}, seed: {config.SEED}")
     print(f"document: {len(document.split())} words, {count_tokens(document)} tokens")
     print(f"reference: {len(reference.split())} words, {count_tokens(reference)} tokens")
-    print(f"test call: {generate('Name the capital of France in one word.', num_predict=10)}")
+    print(f"test call: {generate('Name the capital of France in one word.')}")
 
 
 def check_chunks():
