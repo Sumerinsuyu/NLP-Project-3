@@ -1,3 +1,4 @@
 datasets==5.2.0
 ollama==0.6.5
 tokenizers==1.0.0
+rouge-score==0.1.2

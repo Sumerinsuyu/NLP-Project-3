@@ -3,6 +3,7 @@ import argparse
 from src import config
 from src.chunking import chunk_document
 from src.data import load_report
+from src.evaluate import rouge_table
 from src.llm import count_tokens, generate
 from src.naive import naive_summary
 from src.pipeline import map_chunks, map_reduce
@@ -60,6 +61,13 @@ def run_naive():
     print("saved: outputs/naive_summary.txt")
 
 
+def run_rouge():
+    _, reference = load_report()
+    print(f"\nROUGE (reference: {len(reference.split())} words):")
+    print(rouge_table(reference))
+    print("saved: outputs/rouge.md")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--llm", action="store_true", help="token counts, settings and a test call")
@@ -67,6 +75,7 @@ if __name__ == "__main__":
     parser.add_argument("--map", action="store_true", help="summarize every chunk and print the summaries")
     parser.add_argument("--reduce", action="store_true", help="run the full map-reduce and print the final summary")
     parser.add_argument("--naive", action="store_true", help="summarize only the truncated beginning of the document")
+    parser.add_argument("--rouge", action="store_true", help="ROUGE scores of both summaries against the reference")
     args = parser.parse_args()
 
     if not any(vars(args).values()):
@@ -81,3 +90,5 @@ if __name__ == "__main__":
         run_reduce()
     if args.naive:
         run_naive()
+    if args.rouge:
+        run_rouge()
